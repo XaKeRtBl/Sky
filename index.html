@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>Осколки Неба</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/sdk.js"></script>
+</head>
+<body>
+    <!-- Аудио -->
+    <!-- Audio handled by Web Audio API - no elements needed -->
+
+    <!-- ПРЕЛОАДЕР -->
+    <div id="preloader" class="screen active">
+        <div class="preloader-content">
+            <div class="preloader-title">ОСКОЛКИ НЕБА</div>
+            <div class="preloader-bar"><div id="progress-fill"></div></div>
+            <div id="progress-text">Загрузка...</div>
+        </div>
+        <div class="particles" id="preloader-particles"></div>
+    </div>
+
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <div id="menu" class="screen">
+        <div class="menu-bg" id="menu-bg"></div>
+        <div class="menu-overlay"></div>
+        <div class="menu-particles"></div>
+        <div class="menu-content">
+            <h1 class="title"><span>ОСКОЛКИ</span><span class="accent">НЕБА</span></h1>
+            <div class="menu-buttons">
+                <button id="btn-new">Новая игра</button>
+                <button id="btn-load" disabled>Продолжить</button>
+                <button id="btn-settings">Настройки</button>
+            </div>
+        </div>
+        <div class="age-badge">16+</div>
+    </div>
+
+    <!-- ВЫБОР ПЕРСОНАЖА -->
+    <div id="select" class="screen">
+        <div class="select-bg" id="select-bg"></div>
+        <div class="select-overlay"></div>
+        <div class="select-content">
+            <div class="select-title">Выберите героя</div>
+            <div class="select-cards">
+                <div class="card" data-char="kira">
+                    <div class="card-img" style="background-image:url('assets/char/kira_neutral.png')"></div>
+                    <div class="card-info">
+                        <div class="card-name kira-color">Кира</div>
+                        <div class="card-desc">Охотница. 24 года в Пустоши.</div>
+                    </div>
+                </div>
+                <div class="card" data-char="damir">
+                    <div class="card-img" style="background-image:url('assets/char/damir_neutral.png')"></div>
+                    <div class="card-info">
+                        <div class="card-name damir-color">Дамир</div>
+                        <div class="card-desc">Учёный. Узнал правду о Проекте.</div>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-back-select" class="btn-small">← Назад</button>
+        </div>
+    </div>
+
+    <!-- НАСТРОЙКИ -->
+    <div id="settings" class="screen">
+        <div class="modal-bg"></div>
+        <div class="modal-box">
+            <div class="modal-title">Настройки</div>
+            <div class="setting-row">
+                <label>Музыка</label>
+                <input type="range" id="vol-music" min="0" max="100" value="70">
+                <span id="val-music">70%</span>
+            </div>
+            <div class="setting-row">
+                <label>Звуки</label>
+                <input type="range" id="vol-sfx" min="0" max="100" value="80">
+                <span id="val-sfx">80%</span>
+            </div>
+            <div class="setting-row">
+                <label>Скорость текста</label>
+                <input type="range" id="vol-speed" min="1" max="100" value="50">
+                <span id="val-speed">50</span>
+            </div>
+            <div class="modal-buttons">
+                <button id="btn-settings-ok">Сохранить</button>
+                <button id="btn-settings-back" class="btn-secondary">Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИГРА -->
+    <div id="game" class="screen">
+        <div id="game-bg"></div>
+        <div id="game-overlay"></div>
+        <div id="game-particles"></div>
+        
+        <div id="char-left" class="char"></div>
+        <div id="char-center" class="char"></div>
+        <div id="char-right" class="char"></div>
+        
+        <div class="top-ui">
+            <div class="chapter-info">
+                <span id="ui-chapter">Глава 1</span>
+                <span id="ui-title"></span>
+            </div>
+            <div class="top-buttons">
+                <button id="btn-auto">▶</button>
+                <button id="btn-skip">▶▶</button>
+                <button id="btn-log">☰</button>
+                <button id="btn-pause">⚙</button>
+            </div>
+        </div>
+        
+        <div id="dialogue">
+            <div id="speaker"></div>
+            <div id="text"></div>
+            <div id="arrow">▼</div>
+        </div>
+        
+        <div id="choices" class="hidden">
+            <div id="choice-prompt"></div>
+            <div id="choice-list"></div>
+        </div>
+        
+        <div id="fade"></div>
+    </div>
+
+    <!-- ПАУЗА -->
+    <div id="pause" class="screen hidden">
+        <div class="modal-bg"></div>
+        <div class="modal-box">
+            <div class="modal-title">Пауза</div>
+            <button id="btn-resume">Продолжить</button>
+            <button id="btn-save">Сохранить</button>
+            <button id="btn-load2">Загрузить</button>
+            <button id="btn-pause-settings">Настройки</button>
+            <button id="btn-quit" class="btn-danger">В меню</button>
+        </div>
+    </div>
+
+    <!-- СОХРАНЕНИЯ -->
+    <div id="saves" class="screen hidden">
+        <div class="modal-bg"></div>
+        <div class="modal-box modal-wide">
+            <div class="modal-title" id="saves-title">Сохранение</div>
+            <div id="save-grid"></div>
+            <button id="btn-saves-back" class="btn-secondary">Назад</button>
+        </div>
+    </div>
+
+    <!-- КОНЕЦ ГЛАВЫ -->
+    <div id="chapter-end" class="screen hidden">
+        <div class="center-box">
+            <div class="end-label">Конец главы</div>
+            <div id="end-chapter-num"></div>
+            <div class="end-saved">Прогресс сохранён</div>
+            <button id="btn-next-ch">Далее</button>
+        </div>
+    </div>
+
+    <!-- КОНЦОВКА -->
+    <div id="ending" class="screen hidden">
+        <div class="center-box">
+            <div id="ending-type"></div>
+            <div id="ending-title"></div>
+            <div id="ending-desc"></div>
+            <button id="btn-ending-menu">В меню</button>
+        </div>
+    </div>
+
+    <!-- ЛОГ -->
+    <div id="log" class="screen hidden">
+        <div class="modal-bg"></div>
+        <div class="modal-box modal-wide">
+            <div class="modal-title">История</div>
+            <div id="log-list"></div>
+            <button id="btn-log-close" class="btn-secondary">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Поверните устройство -->
+    <div id="rotate">
+        <div>📱</div>
+        <div>Поверните устройство горизонтально</div>
+    </div>
+
+    <script src="js/engine.js"></script>
+</body>
+</html>
